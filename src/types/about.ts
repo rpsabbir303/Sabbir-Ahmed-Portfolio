@@ -4,4 +4,7 @@ export type AboutToolIconId =
   | "photoshop"
   | "framer"
   | "illustrator"
-  | "figma";
+  | "figma"
+  | "figjam"
+  | "slack"
+  | "notion";

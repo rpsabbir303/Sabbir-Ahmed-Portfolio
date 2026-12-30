@@ -1,128 +1,55 @@
-import type { AboutToolIconId } from "@/types/about";
+import { certification, education, experience } from "@/data/experience";
+import { profile, profileAchievements, profileStats } from "@/data/profile";
+import { designTools, skillGroups } from "@/data/skills";
 import { site } from "@/data/site";
 
 export const resumeHero = {
-  name: "MD. Sabbir Ahmed",
-  title: "Senior UI/UX Designer",
-  position: "Senior UI/UX Designer at SparkTech Agency",
-  intro:
-    "Designing user-centered digital products, scalable design systems, and meaningful experiences that help businesses grow.",
-  stats: [
-    { value: "2+", label: "Years Experience" },
-    { value: "50+", label: "Projects Delivered" },
-    { value: "100%", label: "Client Satisfaction" },
-    { value: "Multiple", label: "Industries Served" },
-  ],
+  name: profile.name,
+  title: profile.role,
+  position: `${profile.role} at ${profile.company}`,
+  intro: `${profile.summary} ${profile.summarySecondary}`,
+  stats: profileStats,
 } as const;
 
 export const resumeSummary = {
-  text: "I am a Senior UI/UX Designer with 2+ years of experience creating intuitive digital products across SaaS, E-commerce, Service Booking, Sports, HRM, and Mobile Applications.",
-  text2:
-    "I specialize in transforming business requirements into user-friendly experiences through research, wireframing, prototyping, design systems, and scalable product design.",
-  goal: "Design products that users love and businesses grow from.",
+  text: profile.summary,
+  text2: profile.summarySecondary,
+  goal: profile.goal,
 } as const;
 
 export const resumeProfileInfo = [
-  { label: "Location", value: "Dhaka, Bangladesh" },
-  { label: "Role", value: "Senior UI/UX Designer" },
-  { label: "Company", value: "SparkTech Agency" },
-  { label: "Availability", value: "Available for Freelance Projects" },
-  { label: "Email", value: "rpsabbir.ahmed@gmail.com", href: "mailto:rpsabbir.ahmed@gmail.com" },
+  { label: "Location", value: profile.address },
+  { label: "Role", value: profile.role },
+  { label: "Company", value: profile.company },
+  { label: "Availability", value: profile.availability },
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   {
     label: "Portfolio",
-    value: "Portfolio Website",
-    href: "https://rpsabbir303.framer.website",
+    value: profile.portfolioLabel,
+    href: profile.portfolioUrl,
   },
 ] as const;
 
-export const resumeTimeline = [
-  {
-    year: "2022",
-    title: "Started UI/UX Design Journey",
-    description:
-      "Learned Figma, User Experience Principles, and Product Thinking.",
-  },
-  {
-    year: "2023",
-    title: "Worked on Multiple Client Projects",
-    description:
-      "Delivered designs for startups, booking systems, dashboards, and mobile applications.",
-  },
-  {
-    year: "2024",
-    title: "50+ Projects Delivered",
-    description:
-      "Successfully completed projects across different industries while improving design quality and workflow efficiency.",
-  },
-  {
-    year: "2025",
-    title: "Building Premium Digital Products",
-    description:
-      "Focused on scalable design systems, user research, and advanced product design processes.",
-  },
-  {
-    year: "2026",
-    title: "Senior UI/UX Designer at SparkTech Agency",
-    description:
-      "Currently leading product design initiatives and delivering high-quality digital experiences for global clients.",
-  },
-] as const;
+export const resumeTimeline = experience.map((item) => ({
+  year: item.period,
+  title: `${item.title} · ${item.company}`,
+  description: [
+    item.employment,
+    item.location,
+    item.responsibilities.join(" "),
+  ]
+    .filter(Boolean)
+    .join(" · "),
+}));
 
-export const resumeSkills = [
-  {
-    category: "Design",
-    items: [
-      "UI Design",
-      "UX Design",
-      "Product Design",
-      "Mobile App Design",
-      "Dashboard Design",
-    ],
-  },
-  {
-    category: "Research",
-    items: [
-      "User Research",
-      "Competitive Analysis",
-      "User Journey Mapping",
-      "Information Architecture",
-    ],
-  },
-  {
-    category: "Product",
-    items: [
-      "Design Systems",
-      "Wireframing",
-      "Prototyping",
-      "Interaction Design",
-    ],
-  },
-  {
-    category: "Collaboration",
-    items: [
-      "Developer Handoff",
-      "Agile Workflow",
-      "Product Strategy",
-      "Client Communication",
-    ],
-  },
-] as const;
+export const resumeSkills = skillGroups;
 
-export const resumeTools: ReadonlyArray<{ id: AboutToolIconId; name: string }> = [
-  { id: "figma", name: "Figma" },
-  { id: "xd", name: "Adobe XD" },
-  { id: "photoshop", name: "Photoshop" },
-  { id: "illustrator", name: "Illustrator" },
-  { id: "miro", name: "Miro" },
-  { id: "framer", name: "Framer" },
-];
+export const resumeTools = designTools.map((tool) => ({
+  id: tool.id,
+  name: tool.name,
+}));
 
-export const resumeAchievements = [
-  { value: 50, suffix: "+", label: "Projects Completed" },
-  { value: 50, suffix: "+", label: "Happy Clients" },
-  { value: 2, suffix: "+", label: "Years Experience" },
-  { value: 100, suffix: "%", label: "Client Satisfaction" },
-] as const;
+export const resumeAchievements = profileAchievements;
 
 export const resumeTestimonials = [
   "Sabbir consistently delivered high-quality design work with attention to every detail.",
@@ -130,19 +57,9 @@ export const resumeTestimonials = [
   "One of the most reliable designers we've worked with.",
 ] as const;
 
-export const resumeEducation = {
-  institute: "Jamia Husainia Islamia Arjabad Madrasa",
-  credentials: [
-    { title: "Dakhil (Secondary)", year: "2015" },
-    { title: "Alim (Higher Secondary)", year: "2022" },
-  ],
-} as const;
+export const resumeEducation = education;
 
-export const resumeCertification = {
-  title: "UI/UX Designer",
-  institute: "Shikhbe Shobai",
-  year: "2024",
-} as const;
+export const resumeCertification = certification;
 
 export const resumeSocialLinks = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
@@ -150,8 +67,8 @@ export const resumeSocialLinks = [
   { label: "Location", value: site.address },
   {
     label: "Portfolio",
-    value: "rpsabbir303.framer.website",
-    href: "https://rpsabbir303.framer.website",
+    value: profile.portfolioLabel,
+    href: profile.portfolioUrl,
   },
   {
     label: "LinkedIn",

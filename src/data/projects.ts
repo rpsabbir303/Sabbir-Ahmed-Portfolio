@@ -4,14 +4,197 @@ export type { Project, ProjectCategory } from "@/types/project";
 
 export const projects: Project[] = [
   {
+    id: "vertex-solutions-crm",
+    slug: "vertex-solutions-crm",
+    title: "VertexSolutions CRM",
+    summary: "SaaS CRM Application",
+    description:
+      "Led design of 2,500+ screens and states for a SaaS CRM covering leads, contacts, deals, analytics, lead routing, conversion, Kanban boards, marketing campaigns, sales sequences, and calendar synchronization.",
+    category: "SaaS CRM",
+    featured: true,
+    thumbnail: "",
+    accent: "#FF005C",
+    accentGlow: "rgba(255, 0, 92, 0.35)",
+    mockupType: "laptop-red",
+    caseStudy: {
+      overview:
+        "VertexSolutions CRM is a SaaS CRM application. I led design of 2,500+ screens and states covering leads, contacts, deals, and analytics.",
+      problem:
+        "Sales, marketing, and support needed one workspace that could still support separate administration for multiple companies, roles, and locations.",
+      solution:
+        "I shaped flows for lead routing and conversion, deal lists and Kanban boards, custom fields, marketing campaigns, sales sequences, and calendar sync, then defined a unified workspace with multi-company administration.",
+      features: [
+        "Leads, contacts, deals, and analytics",
+        "Lead routing and conversion",
+        "Kanban boards and sales sequences",
+        "Multi-company administration, roles, and locations",
+      ],
+      techStack: ["Product Design", "SaaS UX", "Design Systems", "Figma"],
+      screenshots: [],
+    },
+  },
+  {
+    id: "vertex-accounting",
+    slug: "vertex-accounting",
+    title: "Vertex Accounting",
+    summary: "SaaS Accounting Platform",
+    description:
+      "Led design of 1,100+ screens and states across 50+ accounting features, including invoices, ledgers, reports, and dashboards, using 270+ reusable UI components.",
+    category: "SaaS Accounting",
+    featured: true,
+    thumbnail: "",
+    accent: "#FF4D8D",
+    accentGlow: "rgba(255, 77, 141, 0.35)",
+    mockupType: "laptop-light",
+    caseStudy: {
+      overview:
+        "Vertex Accounting is a SaaS accounting platform. I led design of 1,100+ screens and states across 50+ accounting features.",
+      problem:
+        "Accounting users needed clear invoice, ledger, report, and dashboard flows across Tenant and User roles in Light and Dark modes.",
+      solution:
+        "I led accounts receivable screens, including invoice list, invoice create/edit, credit/debit notes, customer receipts, allocation, and AR aging, using 270+ reusable UI components.",
+      features: [
+        "Invoices, ledgers, reports, and dashboards",
+        "270+ reusable UI components",
+        "POS/Retail, Fintech, RMG/Export, and Integration Hub",
+        "Tenant and User roles in Light and Dark modes",
+      ],
+      techStack: ["Product Design", "Design Systems", "SaaS UX", "Figma"],
+      screenshots: [],
+    },
+    reversed: true,
+  },
+  {
+    id: "vertex-pos",
+    slug: "vertex-pos",
+    title: "Vertex POS",
+    summary: "Desktop Point-of-Sale Platform",
+    description:
+      "Led design of 100+ desktop POS screens and states covering checkout, payments, orders, customers, reports, shifts, settings, cashier and self-service workflows, hold/recall, void/returns, and receipts.",
+    category: "Point of Sale",
+    featured: true,
+    thumbnail: "",
+    accent: "#FF005C",
+    accentGlow: "rgba(255, 0, 92, 0.35)",
+    mockupType: "laptop-red",
+    caseStudy: {
+      overview:
+        "Vertex POS is a desktop point-of-sale platform. I led design of 100+ desktop screens and states.",
+      problem:
+        "Cashiers and self-service users needed consistent checkout, payment, hold/recall, void/return, receipt, and shift flows.",
+      solution:
+        "I led cashier and self-service flows, including product catalog, cart, checkout and payment, hold/recall, void/returns, receipts, and shift open and close, with a consistent Minimal glass interface.",
+      features: [
+        "Checkout, payments, orders, and customers",
+        "Cashier and self-service workflows",
+        "Hold/recall, void/returns, and receipts",
+        "Reports, shifts, and settings",
+      ],
+      techStack: ["Product Design", "Desktop UX", "Design Systems", "Figma"],
+      screenshots: [],
+    },
+  },
+  {
+    id: "vertex-build",
+    slug: "vertex-build",
+    title: "VertexBuild",
+    summary: "Construction Management SaaS Website",
+    description:
+      "Led design of 90+ screens for a construction management web platform covering projects, financials, field operations, safety, AI, pricing, signup, demo booking, and quote request flows.",
+    category: "SaaS Website",
+    featured: true,
+    thumbnail: "",
+    accent: "#F59E0B",
+    accentGlow: "rgba(245, 158, 11, 0.35)",
+    mockupType: "website-collage",
+    caseStudy: {
+      overview:
+        "VertexBuild is a construction management SaaS website. I led design of 90+ screens.",
+      problem:
+        "The website needed to present one platform connecting projects, financials, field operations, safety, and AI.",
+      solution:
+        "I shaped pages for product features, industry solutions, pricing, and resources, plus sign-up, login, company setup, billing, demo booking, and quote request flows.",
+      features: [
+        "Projects, financials, field operations, safety, and AI",
+        "Product features and industry solutions",
+        "Pricing, signup, and demo booking",
+        "Quote request flows",
+      ],
+      techStack: ["Web UX", "SaaS Marketing", "Information Architecture", "Figma"],
+      screenshots: [],
+    },
+    reversed: true,
+  },
+  {
+    id: "vertex-pos-saas-website",
+    slug: "vertex-pos-saas-website",
+    title: "Vertex POS SaaS Website",
+    summary: "POS SaaS Website",
+    description:
+      "Led design of 80+ screens covering online ordering, payments, kitchen operations, inventory, multi-outlet management, pricing, hardware, resources, free trial, and demo request flows.",
+    category: "SaaS Website",
+    featured: true,
+    thumbnail: "",
+    accent: "#FB7185",
+    accentGlow: "rgba(251, 113, 133, 0.35)",
+    mockupType: "website-collage",
+    caseStudy: {
+      overview:
+        "Vertex POS SaaS Website is the marketing site for Vertex POS. I led design of 80+ screens.",
+      problem:
+        "The website needed to present one platform connecting front-of-house, kitchen, and back-office operations.",
+      solution:
+        "I shaped pages for product features, pricing plans, hardware, and resources, with industry solutions, partner applications, free trial, and demo request entry points.",
+      features: [
+        "Online ordering, payments, and kitchen operations",
+        "Inventory and multi-outlet management",
+        "Pricing, hardware, and resources",
+        "Free trial and demo request flows",
+      ],
+      techStack: ["Web UX", "SaaS Marketing", "Conversion UX", "Figma"],
+      screenshots: [],
+    },
+  },
+  {
+    id: "g-com",
+    slug: "g-com",
+    title: "G-com",
+    summary: "Multi-Vendor Marketplace & Service Platform",
+    description:
+      "Designed customer, seller, and admin experiences for product discovery, service discovery, business profiles, bookings, messaging, payments, events, and local discovery.",
+    category: "Marketplace",
+    featured: true,
+    thumbnail: "",
+    accent: "#A78BFA",
+    accentGlow: "rgba(167, 139, 250, 0.35)",
+    mockupType: "website-collage",
+    caseStudy: {
+      overview:
+        "G-com is a multi-vendor marketplace and service platform. I designed the end-to-end UI/UX for customer, seller, and admin experiences.",
+      problem:
+        "Users needed one ecosystem to discover products, book services, explore local businesses, and access events.",
+      solution:
+        "I designed product and service discovery, business profiles, dynamic listings, booking, messaging, payments, event ticketing, and local discovery.",
+      features: [
+        "Customer, seller, and admin experiences",
+        "Product and service discovery",
+        "Business profiles, bookings, and messaging",
+        "Payments, events, and local discovery",
+      ],
+      techStack: ["Product Design", "Marketplace UX", "Service Design", "Figma"],
+      screenshots: [],
+    },
+    reversed: true,
+  },
+  {
     id: "duty-hour-app",
     slug: "duty-hour-app",
     dribbbleUrl: "https://dribbble.com/shots/26932125-Duty-Hour-App-Smart-HRM-Solution",
-    title: "Duty Hour App",
-    summary: "Total HRM Solution for all type of business",
+    title: "The Duty Hour",
+    summary: "HRM SaaS Application",
     description:
-      "A complete HRM solution that simplifies attendance, shift management, leave requests, payroll, employee monitoring, and workforce operations with real-time insights and an intuitive user experience.",
-    category: "Mobile App",
+      "Designed core self-service flows and subscription-based architecture for this HRM application, including attendance, subscriptions, employee self-service, geofencing, and mandatory Wi-Fi SSID validation.",
+    category: "HRM SaaS",
     featured: true,
     thumbnail: "/projects/duty-hour/thumbnail.webp",
     appStoreUrl: "https://apps.apple.com/ca/app/duty-hour-app/id6753148379",
@@ -22,18 +205,18 @@ export const projects: Project[] = [
     mockupType: "phones",
     caseStudy: {
       overview:
-        "Duty Hour is a workforce product for businesses that need attendance, scheduling, payroll, and day-to-day staff operations in one reliable app.",
+        "The Duty Hour is an HRM SaaS application. I designed the core self-service flows and subscription-based architecture.",
       problem:
-        "HR teams were juggling attendance records, shift planning, leave requests, and payroll across disconnected tools, which caused delays and data inconsistencies.",
+        "Attendance needed stronger verification than a single check-in method.",
       solution:
-        "We designed a mobile-first HRM experience that centralizes shift tracking, payroll actions, and employee requests into one clean workflow with role-aware access.",
+        "I designed dual-factor attendance using geofencing and mandatory Wi-Fi SSID validation, verifying employees through both physical location and workplace Wi-Fi.",
       features: [
-        "Attendance and shift tracking",
-        "Leave and approval workflows",
-        "Payroll and salary visibility",
-        "Employee profile and records",
+        "Attendance and employee self-service",
+        "Subscription-based architecture",
+        "Geofencing validation",
+        "Mandatory Wi-Fi SSID validation",
       ],
-      techStack: ["Product Design", "UX Research", "Design System", "Prototyping"],
+      techStack: ["Product Design", "Mobile UX", "HRM SaaS", "Figma"],
       screenshots: [
         "/projects/duty-hour/thumbnail.webp",
         "/projects/duty-hour/thumbnail.webp",
@@ -41,173 +224,33 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "yoga-jen",
-    slug: "yoga-with-jen",
-    dribbbleUrl: "https://dribbble.com/shots/26290525-Yoga-With-Jen-Application-Website",
-    title: "Yoga With Jen Application",
-    summary: "Guided wellness sessions with calm, mindful UX.",
+    id: "streaming-application",
+    slug: "streaming-application",
+    title: "Streaming Application",
+    summary: "Entertainment & Sports Platform",
     description:
-      "A wellness app connecting users with guided yoga sessions, progress tracking, and a calming interface that encourages daily mindfulness practice.",
-    category: "Mobile App",
+      "Designed the end-to-end experience for a multi-content streaming platform covering content discovery, video streaming, VIP subscriptions, sports content, favorites, and offline downloads.",
+    category: "Streaming",
     featured: true,
-    thumbnail: "/projects/yoga-with-jen/thumbnail.webp",
-    appStoreUrl: "https://apps.apple.com/us/app/yoga-with-jen/id6747931843",
-    playStoreUrl:
-      "https://play.google.com/store/apps/details?id=com.yoga.users",
-    accent: "#7C3AED",
-    accentGlow: "rgba(124, 58, 237, 0.35)",
-    mockupType: "phone-pedestal",
-    caseStudy: {
-      overview:
-        "Yoga With Jen helps users build a sustainable wellness routine through guided classes, progress checkpoints, and calming daily interactions.",
-      problem:
-        "Users were dropping off quickly in wellness apps because session discovery and progression felt overwhelming and inconsistent.",
-      solution:
-        "We restructured the core journey around guided plans, clear milestones, and low-friction session entry so users can continue practice without cognitive overload.",
-      features: [
-        "Guided yoga session catalog",
-        "Progress and streak tracking",
-        "Daily routine reminders",
-        "Simple onboarding flow",
-      ],
-      techStack: ["Mobile UX", "Interaction Design", "Information Architecture", "UI Design"],
-      screenshots: [
-        "/projects/yoga-with-jen/thumbnail.webp",
-        "/projects/yoga-with-jen/thumbnail.webp",
-      ],
-    },
-    reversed: true,
-  },
-  {
-    id: "doctor-platform",
-    slug: "doctor-appointment-platform",
-    dribbbleUrl: "https://dribbble.com/shots/26338375-HealthCare-Doctor-App-Website",
-    title: "Doctor Appointment Platform",
-    summary: "Website + Dashboard",
-    description:
-      "A modern healthcare platform that enables patients to search doctors, schedule appointments, manage bookings, and communicate with healthcare providers through a clean and intuitive interface.",
-    category: "Healthcare Platform",
-    featured: true,
-    thumbnail: "/projects/doctor-appointment/thumbnail.webp",
-    accent: "#22C55E",
-    accentGlow: "rgba(34, 197, 94, 0.35)",
-    mockupType: "laptop-light",
-    caseStudy: {
-      overview:
-        "Doctor Appointment Platform is a healthcare booking experience connecting patients and doctors with transparent schedules and streamlined communication.",
-      problem:
-        "Patients struggled to find relevant doctors, compare availability, and complete booking steps without confusion.",
-      solution:
-        "We designed a task-driven experience with specialty filters, time-slot clarity, and reduced booking steps to improve completion and trust.",
-      features: [
-        "Doctor discovery and filtering",
-        "Appointment booking workflow",
-        "Patient booking management",
-        "Communication-ready dashboard",
-      ],
-      techStack: ["Web UX", "Dashboard Design", "Accessibility", "Design QA"],
-      screenshots: [
-        "/projects/doctor-appointment/thumbnail.webp",
-        "/projects/doctor-appointment/thumbnail.webp",
-      ],
-    },
-  },
-  {
-    id: "autoworld",
-    slug: "autoworld",
-    dribbbleUrl:
-      "https://dribbble.com/shots/25993310-Autoworld-Car-Sell-Application-Website-Design",
-    title: "AutoWorld",
-    summary: "Website & Mobile App",
-    description:
-      "A complete vehicle marketplace that allows users to explore, compare, finance, and purchase new or used vehicles with an intuitive browsing experience.",
-    category: "Automotive Platform",
-    featured: true,
-    thumbnail: "/projects/autoworld/thumbnail.webp",
-    accent: "#7C3AED",
-    accentGlow: "rgba(124, 58, 237, 0.35)",
-    mockupType: "laptop-light",
-    caseStudy: {
-      overview:
-        "AutoWorld is a vehicle marketplace that combines browsing, comparison, and financing touchpoints for faster buyer decision-making.",
-      problem:
-        "Vehicle buyers had to switch between multiple sites for discovery, details, and financing, creating drop-offs across the journey.",
-      solution:
-        "We unified discovery, comparison, and purchase preparation into one coherent flow with rich vehicle detail hierarchy and clear call-to-actions.",
-      features: [
-        "Vehicle listing and comparison",
-        "Financing and purchase paths",
-        "Rich filter and search controls",
-        "Mobile and desktop optimized browsing",
-      ],
-      techStack: ["Product UX", "Component Library", "Responsive Design", "Conversion UX"],
-      screenshots: [
-        "/projects/autoworld/thumbnail.webp",
-        "/projects/autoworld/thumbnail.webp",
-      ],
-    },
-    reversed: true,
-  },
-  {
-    id: "cabwire-ride-sharing-app",
-    slug: "cabwire-ride-sharing-app",
-    dribbbleUrl: "",
-    title: "Cabwire Ride Sharing App",
-    summary: "Mobile Application",
-    description:
-      "A modern ride booking application focused on fast transportation, real-time tracking, and a clean user experience for passengers and drivers.",
-    category: "Ride Sharing",
-    featured: true,
-    thumbnail: "/projects/cabwire/thumbnail.webp",
-    accent: "#C9A227",
-    accentGlow: "rgba(201, 162, 39, 0.35)",
+    thumbnail: "",
+    accent: "#EF4444",
+    accentGlow: "rgba(239, 68, 68, 0.35)",
     mockupType: "phones",
     caseStudy: {
       overview:
-        "Cabwire is a ride-sharing product focused on reliable booking, real-time trip tracking, and intuitive passenger-driver coordination.",
+        "Streaming Application is an entertainment and sports platform. I designed the end-to-end experience for multi-content streaming.",
       problem:
-        "Users experienced uncertainty during booking and pickup, especially around status feedback and trip progress.",
+        "Users needed entertainment, sports, VIP content, and offline viewing in one platform.",
       solution:
-        "We designed a clean booking flow with progressive confirmation states and live tracking to reduce uncertainty from request to drop-off.",
+        "I designed content discovery, video streaming, VIP subscription, sports content, favorites, offline downloads, and account management flows.",
       features: [
-        "Fast ride request flow",
-        "Live trip status and tracking",
-        "Trip history and receipts",
-        "Driver/passenger interaction states",
+        "Content discovery and video streaming",
+        "VIP subscriptions",
+        "Sports content and favorites",
+        "Offline downloads",
       ],
-      techStack: ["Mobile Product Design", "Journey Mapping", "Microinteractions", "Usability Testing"],
-      screenshots: ["/projects/cabwire/thumbnail.webp", "/projects/cabwire/thumbnail.webp"],
-    },
-  },
-  {
-    id: "mapc-ev-charging",
-    slug: "mapc-ev-charging",
-    dribbbleUrl: "https://dribbble.com/shots/26021946-MAPC-EV-CHARGING-APPLICATION",
-    title: "MAPC EV Charging",
-    summary: "Mobile Application",
-    description:
-      "An EV charging application that helps users locate charging stations, monitor charger availability, navigate to nearby stations, and manage charging sessions.",
-    category: "Electric Vehicle",
-    featured: true,
-    thumbnail: "/projects/mapc/thumbnail.webp",
-    accent: "#84CC16",
-    accentGlow: "rgba(132, 204, 22, 0.35)",
-    mockupType: "phone-blue",
-    caseStudy: {
-      overview:
-        "MAPC EV Charging helps EV users discover nearby stations, verify charger availability, and manage charging sessions with confidence.",
-      problem:
-        "EV drivers often encountered charger uncertainty and fragmented station information, leading to route anxiety.",
-      solution:
-        "We created a location-first charging experience with clear availability visibility, guided navigation, and simplified session management.",
-      features: [
-        "Nearby charger discovery map",
-        "Availability and status visibility",
-        "Navigation to selected station",
-        "Charging session management",
-      ],
-      techStack: ["Mobile UX", "Map Interaction Design", "Data Visualization", "Service Design"],
-      screenshots: ["/projects/mapc/thumbnail.webp", "/projects/mapc/thumbnail.webp"],
+      techStack: ["Product Design", "Mobile UX", "Streaming UX", "Figma"],
+      screenshots: [],
     },
     reversed: true,
   },

@@ -143,7 +143,7 @@ export function AboutVisual({ parallaxX, parallaxY }: AboutVisualProps) {
             <div className="about-visual__rim" aria-hidden />
             <Image
               src="/hero-profile.png"
-              alt="Sabbir Ahmed — UI/UX Designer"
+              alt="MD. Sabbir Ahmed — Lead UI/UX & Product Designer"
               width={640}
               height={800}
               sizes="(max-width: 1024px) 90vw, 42vw"

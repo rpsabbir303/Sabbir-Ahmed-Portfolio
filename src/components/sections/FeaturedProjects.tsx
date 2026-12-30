@@ -17,7 +17,7 @@ export function FeaturedProjects() {
                 Featured Projects
               </h2>
               <p className="mt-3 text-base text-neutral-400 md:text-lg">
-                A selection of my recent design and development work.
+                Selected product design work across B2B SaaS, marketplace, HRM, and streaming.
               </p>
             </div>
 

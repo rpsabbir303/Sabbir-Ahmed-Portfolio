@@ -105,7 +105,7 @@ export function Footer() {
                     <Download size={16} aria-hidden />
                   )}
                   <span>
-                    {loading ? "Generating PDF..." : "Download Resume"}
+                    {loading ? "Downloading..." : "Download CV"}
                   </span>
                 </button>
               </div>
@@ -179,7 +179,7 @@ export function Footer() {
           <h3 className="site-footer__signature-name">{resumeHero.name}</h3>
           <p className="site-footer__signature-role">{resumeHero.title}</p>
           <p className="site-footer__signature-tagline">
-          Creating Intuitive Websites & Apps That Drive Results.
+            Lead UI/UX & Product Designer with 4+ years of experience.
           </p>
         </section>
 

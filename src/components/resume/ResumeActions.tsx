@@ -24,7 +24,7 @@ export function ResumeActions({
   } = useResumePdfDownload();
 
   const downloadLabel =
-    mode === "download" ? "Download PDF Resume" : "Download Resume";
+    mode === "download" ? "Download CV" : "Download CV";
 
   return (
     <div className={className}>
@@ -42,7 +42,7 @@ export function ResumeActions({
             ) : (
               <Download size={16} aria-hidden />
             )}
-            <span>{loading ? "Generating PDF..." : downloadLabel}</span>
+            <span>{loading ? "Downloading..." : downloadLabel}</span>
           </button>
         ) : null}
 

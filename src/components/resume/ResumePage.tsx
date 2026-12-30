@@ -8,9 +8,12 @@ import { AboutToolIcon } from "@/components/sections/about/ToolIcons";
 import { ProjectThumbnailMedia } from "@/components/portfolio/ProjectThumbnail";
 import { getProjectCaseStudyHref, hasProjectCaseStudy, projects } from "@/data/projects";
 import { ResumeActions } from "@/components/resume/ResumeActions";
+import { LiveProductShowcase } from "@/components/resume/LiveProductShowcase";
 import { ResumePdfTemplate } from "@/components/resume/ResumePdfTemplate";
 import {
   resumeAchievements,
+  resumeCertification,
+  resumeEducation,
   resumeHero,
   resumeProfileInfo,
   resumeSkills,
@@ -55,7 +58,7 @@ function AnimatedCounter({
 
   return (
     <span>
-      {value}
+      {value.toLocaleString("en-US")}
       {suffix}
     </span>
   );
@@ -104,19 +107,22 @@ export function ResumePage() {
       <section className="resume-section">
         <Container>
           <SectionReveal>
-            <span className="section-label">Quick Profile</span>
-            <div className="resume-profile-grid">
-              {resumeProfileInfo.map((item) => (
-                <article key={item.label} className="resume-profile-card">
-                  <p className="resume-profile-card__label">{item.label}</p>
-                  {"href" in item ? (
-                    <a href={item.href} className="resume-profile-card__value">
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p className="resume-profile-card__value">{item.value}</p>
-                  )}
-                </article>
+            <span className="section-label">Key Achievements</span>
+            <div className="resume-achievements-grid">
+              {resumeAchievements.map((item) => (
+                <motion.article
+                  key={item.label}
+                  className="resume-achievement-card"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.45 }}
+                >
+                  <p className="resume-achievement-card__value">
+                    <AnimatedCounter end={item.value} suffix={item.suffix} />
+                  </p>
+                  <p className="resume-achievement-card__label">{item.label}</p>
+                </motion.article>
               ))}
             </div>
           </SectionReveal>
@@ -126,10 +132,10 @@ export function ResumePage() {
       <section className="resume-section">
         <Container>
           <SectionReveal>
-            <span className="section-label">Experience Timeline</span>
+            <span className="section-label">Professional Experience</span>
             <div className="resume-timeline">
               {resumeTimeline.map((item, index) => (
-                <article key={item.year} className="resume-timeline__item">
+                <article key={item.year + item.title} className="resume-timeline__item">
                   <span className="resume-timeline__dot" aria-hidden />
                   <div className="resume-timeline__content">
                     <p className="resume-timeline__year">{item.year}</p>
@@ -142,6 +148,55 @@ export function ResumePage() {
                 </article>
               ))}
             </div>
+          </SectionReveal>
+        </Container>
+      </section>
+
+      <section className="resume-section">
+        <Container>
+          <SectionReveal>
+            <span className="section-label">Selected Projects</span>
+            <div className="resume-featured-grid">
+              {projects.map((project) => (
+                <article key={project.id} className="resume-featured-card">
+                  <div className="resume-featured-card__media">
+                    <ProjectThumbnailMedia
+                      project={project}
+                      sizes="(max-width:768px) 100vw, 50vw"
+                      showOverlay={false}
+                    />
+                  </div>
+                  <div className="resume-featured-card__body">
+                    <p className="resume-featured-card__category">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    {hasProjectCaseStudy(project) && getProjectCaseStudyHref(project) ? (
+                      <a
+                        href={getProjectCaseStudyHref(project)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="resume-featured-card__link"
+                      >
+                        View Case Study
+                      </a>
+                    ) : (
+                      <a href={`/portfolio#${project.id}`} className="resume-featured-card__link">
+                        View Project
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </SectionReveal>
+        </Container>
+      </section>
+
+      <section className="resume-section">
+        <Container>
+          <SectionReveal>
+            <span className="section-label">Live Product Showcase</span>
+            <LiveProductShowcase />
           </SectionReveal>
         </Container>
       </section>
@@ -169,7 +224,7 @@ export function ResumePage() {
       <section className="resume-section">
         <Container>
           <SectionReveal>
-            <span className="section-label">Tools & Software</span>
+            <span className="section-label">Design Tools</span>
             <div className="resume-tools-grid">
               {resumeTools.map((tool) => (
                 <article key={tool.name} className="resume-tool-card">
@@ -187,36 +242,24 @@ export function ResumePage() {
       <section className="resume-section">
         <Container>
           <SectionReveal>
-            <span className="section-label">Featured Projects</span>
-            <div className="resume-featured-grid">
-              {projects.map((project) => (
-                <article key={project.id} className="resume-featured-card">
-                  <div className="resume-featured-card__media">
-                    <ProjectThumbnailMedia
-                      project={project}
-                      sizes="(max-width:768px) 100vw, 50vw"
-                      showOverlay={false}
-                    />
-                  </div>
-                  <div className="resume-featured-card__body">
-                    <p className="resume-featured-card__category">{project.category}</p>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    {hasProjectCaseStudy(project) && getProjectCaseStudyHref(project) ? (
-                      <a
-                        href={getProjectCaseStudyHref(project)!}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="resume-featured-card__link"
-                      >
-                        View Case Study
-                      </a>
-                    ) : (
-                      <span className="resume-featured-card__link">Coming Soon</span>
-                    )}
-                  </div>
-                </article>
-              ))}
+            <span className="section-label">Education & Certifications</span>
+            <div className="resume-profile-grid">
+              <article className="resume-profile-card">
+                <p className="resume-profile-card__label">Education</p>
+                <p className="resume-profile-card__value">{resumeEducation.institute}</p>
+                {resumeEducation.credentials.map((credential) => (
+                  <p key={credential.title} className="resume-education-item">
+                    {credential.title} — {credential.year}
+                  </p>
+                ))}
+              </article>
+              <article className="resume-profile-card">
+                <p className="resume-profile-card__label">Certification</p>
+                <p className="resume-profile-card__value">{resumeCertification.title}</p>
+                <p className="resume-education-item">
+                  {resumeCertification.institute} — {resumeCertification.year}
+                </p>
+              </article>
             </div>
           </SectionReveal>
         </Container>
@@ -225,22 +268,19 @@ export function ResumePage() {
       <section className="resume-section">
         <Container>
           <SectionReveal>
-            <span className="section-label">Achievements</span>
-            <div className="resume-achievements-grid">
-              {resumeAchievements.map((item) => (
-                <motion.article
-                  key={item.label}
-                  className="resume-achievement-card"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.45 }}
-                >
-                  <p className="resume-achievement-card__value">
-                    <AnimatedCounter end={item.value} suffix={item.suffix} />
-                  </p>
-                  <p className="resume-achievement-card__label">{item.label}</p>
-                </motion.article>
+            <span className="section-label">Contact Information</span>
+            <div className="resume-profile-grid">
+              {resumeProfileInfo.map((item) => (
+                <article key={item.label} className="resume-profile-card">
+                  <p className="resume-profile-card__label">{item.label}</p>
+                  {"href" in item ? (
+                    <a href={item.href} className="resume-profile-card__value">
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="resume-profile-card__value">{item.value}</p>
+                  )}
+                </article>
               ))}
             </div>
           </SectionReveal>
@@ -266,13 +306,13 @@ export function ResumePage() {
         <Container>
           <SectionReveal>
             <div className="resume-download-panel">
-              <h2>Download My Resume</h2>
+              <h2>Download My CV</h2>
               <p>
-                Get a complete overview of my experience, skills, projects, and
-                achievements.
+                Get a complete overview of my experience, skills, live products,
+                and selected project work.
               </p>
               <ResumeActions mode="download" className="resume-download-panel__actions" />
-              <p className="resume-download-panel__meta">Updated June 2026</p>
+              <p className="resume-download-panel__meta">Latest personal CV</p>
             </div>
           </SectionReveal>
         </Container>

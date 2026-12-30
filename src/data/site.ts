@@ -1,87 +1,20 @@
+import { profile } from "@/data/profile";
+
 export const site = {
-  name: "Sabbir Ahmed",
-  brandWatermark: "SABBIR",
-  role: "UI/UX Designer & Creative Developer",
-  tagline: "Crafting User-Centered Digital Solutions",
-  email: "rpsabbir.ahmed@gmail.com",
-  phone: "+880 1798-512255",
-  phoneLocal: "01798512255",
-  phoneE164: "+8801798512255",
-  address: "Dhaka, Bangladesh",
-  bio: "I design intuitive digital experiences that connect people with products they love. With a focus on research-driven design and pixel-perfect execution, I help brands stand out in competitive markets.",
-  intro:
-    "I'm a passionate UI/UX designer dedicated to creating meaningful digital experiences. Since 2022, I've been transforming complex problems into elegant, user-friendly solutions that drive business growth and delight users at every touchpoint.",
-  yearsExperience: 2,
-  social: {
-    linkedin: "https://www.linkedin.com/in/rpsabbir303/",
-    dribbble: "https://dribbble.com/rpsabbir303",
-    behance: "https://www.behance.net/rpsabbir303",
-  },
+  name: profile.name,
+  shortName: profile.shortName,
+  brandWatermark: profile.brandWatermark,
+  initial: profile.initial,
+  role: profile.role,
+  tagline: profile.tagline,
+  email: profile.email,
+  phone: profile.phone,
+  phoneLocal: profile.phoneLocal,
+  phoneE164: profile.phoneE164,
+  address: profile.address,
+  bio: profile.bio,
+  intro: profile.intro,
+  yearsExperience: profile.yearsExperience,
+  portfolioUrl: profile.portfolioUrl,
+  social: profile.social,
 };
-
-export const experience = [
-  {
-    period: "2023 — Present",
-    title: "Senior UI/UX Designer",
-    company: "Creative Studio Agency",
-  },
-  {
-    period: "2022 — 2023",
-    title: "Junior UI/UX Designer",
-    company: "Digital Craft Co.",
-  },
-];
-
-export const education = [
-  {
-    period: "2021 — 2022",
-    title: "UI/UX Design Course",
-    company: "Design Academy",
-  },
-  {
-    period: "2019 — 2021",
-    title: "Graphic Design Course",
-    company: "Art Institute",
-  },
-];
-
-export const designSkills = [
-  { name: "Figma", level: 95 },
-  { name: "Adobe XD", level: 90 },
-  { name: "Adobe Illustrator", level: 85 },
-  { name: "Adobe Photoshop", level: 70 },
-];
-
-export const devSkills = [
-  { name: "HTML", level: 90 },
-  { name: "CSS", level: 85 },
-  { name: "JavaScript", level: 60 },
-];
-
-export const tools = [
-  {
-    name: "Framer",
-    description: "Interactive prototypes & no-code sites",
-    color: "#0055FF",
-    letter: "Fr",
-  },
-  {
-    name: "Webflow",
-    description: "Responsive web design & CMS",
-    color: "#4353FF",
-    letter: "Wf",
-  },
-  {
-    name: "Figma",
-    description: "Collaborative interface design",
-    color: "#A259FF",
-    letter: "Fi",
-  },
-  {
-    name: "WordPress",
-    description: "Content management & themes",
-    color: "#21759B",
-    letter: "Wp",
-  },
-];
-

@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import {
   downloadResumePdf,
   previewResumePdf,
+  RESUME_PDF_FILENAME,
 } from "@/lib/resume/generate-resume-pdf";
 
 type ResumeToastState = {
@@ -30,7 +31,7 @@ export function useResumePdfDownload() {
       setToast({
         type: "success",
         title: "Resume downloaded",
-        description: "Sabbir_Ahmed_Resume.pdf has been saved to your device.",
+        description: `${RESUME_PDF_FILENAME} has been saved to your device.`,
       });
     } catch (error) {
       setToast({
@@ -39,7 +40,7 @@ export function useResumePdfDownload() {
         description:
           error instanceof Error
             ? error.message
-            : "Unable to generate your resume PDF. Please try again.",
+            : "Unable to download your resume PDF. Please try again.",
       });
     } finally {
       setLoading(false);

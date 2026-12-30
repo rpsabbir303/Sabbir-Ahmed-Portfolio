@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { profile } from "@/data/profile";
+
+export const metadata: Metadata = {
+  title: `Portfolio — ${profile.name}`,
+  description: `Selected product design case studies by ${profile.name}, ${profile.role}, covering B2B SaaS, marketplace, HRM, and streaming products.`,
+};
 
 export default function PortfolioPage() {
   return (

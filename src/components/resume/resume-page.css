@@ -204,6 +204,7 @@
 .resume-skill-cards,
 .resume-tools-grid,
 .resume-featured-grid,
+.resume-product-grid,
 .resume-achievements-grid,
 .resume-testimonials-grid {
   margin-top: 1.3rem;
@@ -463,6 +464,40 @@ a.resume-profile-card__value:hover {
   color: #8f8f8f !important;
 }
 
+.resume-product-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.resume-product-filter {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ddd;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.resume-product-filter--active,
+.resume-product-filter:hover {
+  border-color: rgba(255, 1, 79, 0.4);
+  background: rgba(255, 1, 79, 0.12);
+  color: #fff;
+}
+
+.resume-product-stores {
+  margin-top: 0.85rem;
+}
+
+.resume-education-item {
+  margin: 0.45rem 0 0;
+  color: #cfcfcf;
+  font-size: 0.86rem;
+}
+
 .resume-cta {
   padding: 4.3rem 0 8rem;
 }
@@ -499,6 +534,7 @@ a.resume-profile-card__value:hover {
   .resume-profile-grid,
   .resume-tools-grid,
   .resume-featured-grid,
+  .resume-product-grid,
   .resume-achievements-grid,
   .resume-testimonials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -527,14 +563,15 @@ a.resume-profile-card__value:hover {
   }
 
   .resume-skill-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .resume-tools-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .resume-featured-grid {
+  .resume-featured-grid,
+  .resume-product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

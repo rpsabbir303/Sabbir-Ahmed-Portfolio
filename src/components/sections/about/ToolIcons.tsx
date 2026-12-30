@@ -75,6 +75,29 @@ function ToolLogoImage({
   );
 }
 
+function LetterToolIcon({
+  label,
+  size = 36,
+  className,
+  color,
+}: ToolIconProps & { label: string; color: string }) {
+  return (
+    <span
+      className={cn("about-tool__letter", className)}
+      style={{
+        width: size,
+        height: size,
+        color,
+        borderColor: `${color}55`,
+        background: `${color}18`,
+      }}
+      aria-hidden
+    >
+      {label}
+    </span>
+  );
+}
+
 export function AboutToolIcon({
   id,
   size = 36,
@@ -88,13 +111,29 @@ export function AboutToolIcon({
     return <FigmaToolIcon size={size} className={className} />;
   }
 
-  const image = TOOL_IMAGE_MAP[id];
-  return (
-    <ToolLogoImage
-      src={image.src}
-      alt={image.alt}
-      size={size}
-      className={className}
-    />
-  );
+  if (id === "figjam") {
+    return <LetterToolIcon label="Fj" size={size} className={className} color="#A259FF" />;
+  }
+
+  if (id === "slack") {
+    return <LetterToolIcon label="Sl" size={size} className={className} color="#E01E5A" />;
+  }
+
+  if (id === "notion") {
+    return <LetterToolIcon label="No" size={size} className={className} color="#FFFFFF" />;
+  }
+
+  if (id in TOOL_IMAGE_MAP) {
+    const image = TOOL_IMAGE_MAP[id as keyof typeof TOOL_IMAGE_MAP];
+    return (
+      <ToolLogoImage
+        src={image.src}
+        alt={image.alt}
+        size={size}
+        className={className}
+      />
+    );
+  }
+
+  return null;
 }

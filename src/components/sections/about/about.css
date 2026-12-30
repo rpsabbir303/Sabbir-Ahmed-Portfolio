@@ -595,7 +595,21 @@
 }
 
 .about-tool__icon svg,
-.about-tool__icon img,
+.about-tool__icon img {
+  display: block;
+}
+
+.about-tool__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .about-tool__logo {
   display: block;
   width: 36px;

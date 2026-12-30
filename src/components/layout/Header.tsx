@@ -36,7 +36,7 @@ export function Header() {
             onClick={handleLogoClick}
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">
-              {site.name[0]}
+              {site.initial}
             </div>
             <span className="font-display text-lg font-bold text-white">
               {site.name}

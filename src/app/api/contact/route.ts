@@ -108,7 +108,7 @@ export async function POST(request: Request) {
       console.error("[contact][smtp] Details:", emailResult.details);
       if (emailResult.code === "EMAIL_ENV_MISSING") {
         console.error(
-          "[contact][smtp] Create .env.local with EMAIL_USER and EMAIL_PASS (Google App Password)."
+          "[contact][smtp] Create .env.local with EMAIL_USER and EMAIL_PASS (Google App Password). SMTP_EMAIL and SMTP_PASSWORD are also accepted."
         );
       }
       return NextResponse.json(

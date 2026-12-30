@@ -12,19 +12,19 @@ export const socialLinks: SocialLinkItem[] = [
   {
     href: site.social.linkedin,
     label: "LinkedIn",
-    title: "Visit Sabbir Ahmed on LinkedIn",
+    title: "Visit MD. Sabbir Ahmed on LinkedIn",
     Icon: LinkedInIcon,
   },
   {
     href: site.social.dribbble,
     label: "Dribbble",
-    title: "View Sabbir Ahmed's Dribbble Profile",
+    title: "View MD. Sabbir Ahmed's Dribbble Profile",
     Icon: DribbbleIcon,
   },
   {
     href: site.social.behance,
     label: "Behance",
-    title: "View Sabbir Ahmed's Behance Portfolio",
+    title: "View MD. Sabbir Ahmed's Behance Portfolio",
     Icon: BehanceIcon,
   },
 ];

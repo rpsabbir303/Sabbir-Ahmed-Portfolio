@@ -7,7 +7,14 @@ export type ProjectCategory =
   | "Healthcare Platform"
   | "Automotive Platform"
   | "Ride Sharing"
-  | "Electric Vehicle";
+  | "Electric Vehicle"
+  | "SaaS CRM"
+  | "SaaS Accounting"
+  | "Point of Sale"
+  | "SaaS Website"
+  | "Marketplace"
+  | "HRM SaaS"
+  | "Streaming";
 
 export type Project = {
   id: string;
@@ -39,4 +46,20 @@ export type Project = {
     screenshots: string[];
   };
   reversed?: boolean;
+};
+
+export type LiveProductGroup = "b2b" | "websites" | "mobile";
+
+export type LiveProduct = {
+  id: string;
+  name: string;
+  category: string;
+  platform: string;
+  group: LiveProductGroup;
+  description: string;
+  thumbnail: string;
+  accent: string;
+  href?: string;
+  appStoreUrl?: string;
+  playStoreUrl?: string;
 };

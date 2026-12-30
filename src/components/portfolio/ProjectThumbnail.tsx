@@ -38,7 +38,9 @@ function ProjectThumbnailFallback({
   const Icon =
     category === "Mobile App" ||
     category === "Ride Sharing" ||
-    category === "Electric Vehicle"
+    category === "Electric Vehicle" ||
+    category === "HRM SaaS" ||
+    category === "Streaming"
       ? Smartphone
       : LayoutGrid;
 

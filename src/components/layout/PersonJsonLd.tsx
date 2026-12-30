@@ -1,3 +1,4 @@
+import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 
 export function PersonJsonLd() {
@@ -6,6 +7,8 @@ export function PersonJsonLd() {
     "@type": "Person",
     name: site.name,
     jobTitle: site.role,
+    description: `${profile.summary} ${profile.summarySecondary}`,
+    url: profile.portfolioUrl,
     email: site.email,
     telephone: site.phoneE164,
     address: {
@@ -13,7 +16,12 @@ export function PersonJsonLd() {
       addressLocality: "Dhaka",
       addressCountry: "BD",
     },
-    sameAs: [site.social.linkedin, site.social.dribbble, site.social.behance],
+    sameAs: [
+      site.social.linkedin,
+      site.social.dribbble,
+      site.social.behance,
+      profile.portfolioUrl,
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",

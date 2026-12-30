@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { PersonJsonLd } from "@/components/layout/PersonJsonLd";
 import { HashScrollHandler } from "@/components/layout/navigation/HashScrollHandler";
+import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -16,19 +17,27 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
 });
 
-const siteTitle = "Sabbir Ahmed — UI/UX Designer & Creative Developer";
-const siteDescription =
-  "Portfolio of Sabbir Ahmed, a UI/UX designer and creative developer crafting user-centered digital solutions for mobile apps, web platforms, and brands.";
+const siteTitle = `${profile.name} — ${profile.role}`;
+const siteDescription = `${profile.summary} ${profile.summarySecondary}`;
 
 export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
-  authors: [{ name: site.name, url: `mailto:${site.email}` }],
+  keywords: [
+    "MD. Sabbir Ahmed",
+    "Lead UI/UX Designer",
+    "Product Designer",
+    "UI UX Bangladesh",
+    "B2B SaaS design",
+    "Vertex Software",
+  ],
+  authors: [{ name: site.name, url: profile.portfolioUrl }],
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     type: "website",
     locale: "en_US",
+    url: profile.portfolioUrl,
     emails: [site.email],
   },
   twitter: {

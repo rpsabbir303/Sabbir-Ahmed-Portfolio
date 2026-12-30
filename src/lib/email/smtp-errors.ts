@@ -46,7 +46,7 @@ export function classifySmtpError(error: unknown): SmtpFailure {
     combined.includes("getaddrinfo")
   ) {
     return {
-      message: "Unable to connect to Gmail SMTP (smtp.gmail.com:587)",
+      message: "Unable to connect to the configured SMTP server",
       code: "SMTP_CONNECTION_FAILED",
       details,
     };
