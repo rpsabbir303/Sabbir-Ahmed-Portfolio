@@ -43,7 +43,7 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
             {HEADER_NAV_ITEMS.map((item) =>
               item.type === "section" ? (
                 <NavLink key={item.id} sectionId={item.id} label={item.label} />
@@ -71,19 +71,23 @@ export function Header() {
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </Container>
 
         <div
+          id="mobile-navigation"
+          aria-hidden={!open}
+          inert={!open}
           className={cn(
             "overflow-hidden border-t border-white/5 bg-black/95 transition-all duration-300 lg:hidden",
             open ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
           )}
         >
           <Container className="py-4">
-            <nav className="flex flex-col gap-1">
+            <nav aria-label="Mobile" className="flex flex-col gap-1">
               {HEADER_NAV_ITEMS.map((item) =>
                 item.type === "section" ? (
                   <NavLink
@@ -118,19 +122,19 @@ export function Header() {
                 </p>
                 <ul className="space-y-2.5 px-3 text-sm text-neutral-400">
                   <li className="flex items-center gap-2.5">
-                    <Phone size={14} className="shrink-0 text-accent" />
+                    <Phone size={14} className="shrink-0 text-accent" aria-hidden />
                     <a href={`tel:${site.phoneE164}`} className="hover:text-white">
                       {site.phone}
                     </a>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Mail size={14} className="shrink-0 text-accent" />
+                    <Mail size={14} className="shrink-0 text-accent" aria-hidden />
                     <a href={`mailto:${site.email}`} className="hover:text-white">
                       {site.email}
                     </a>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <MapPin size={14} className="mt-0.5 shrink-0 text-accent" />
+                    <MapPin size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
                     <span>{site.address}</span>
                   </li>
                 </ul>

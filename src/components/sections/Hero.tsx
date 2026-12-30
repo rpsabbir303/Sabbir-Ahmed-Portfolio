@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useSpring, useTransform } from "framer-motion";
+import { usePointerParallax } from "@/hooks/usePointerParallax";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
@@ -16,25 +16,11 @@ const fadeUp = {
 };
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
+  const { sectionRef, mouseX, mouseY, reduceMotion } = usePointerParallax();
   const springX = useSpring(mouseX, { stiffness: 38, damping: 26 });
   const springY = useSpring(mouseY, { stiffness: 38, damping: 26 });
-  const contentX = useTransform(springX, [0, 1], [-4, 4]);
-  const contentY = useTransform(springY, [0, 1], [-3, 3]);
-
-  useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      const rect = sectionRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      mouseX.set((e.clientX - rect.left) / rect.width);
-      mouseY.set((e.clientY - rect.top) / rect.height);
-    };
-
-    window.addEventListener("mousemove", handleMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, [mouseX, mouseY]);
+  const contentX = useTransform(springX, [0, 1], reduceMotion ? [0, 0] : [-4, 4]);
+  const contentY = useTransform(springY, [0, 1], reduceMotion ? [0, 0] : [-3, 3]);
 
   return (
     <section

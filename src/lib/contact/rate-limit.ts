@@ -1,5 +1,6 @@
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const TEST_RATE_LIMIT_MAX_REQUESTS = 3;
 
 type RateLimitEntry = {
   timestamps: number[];
@@ -24,27 +25,45 @@ export type RateLimitResult = {
   retryAfterSeconds?: number;
 };
 
-export function checkContactRateLimit(ip: string): RateLimitResult {
+function checkMemoryRateLimit(
+  key: string,
+  maxRequests: number
+): RateLimitResult {
   const store = getStore();
   const now = Date.now();
-  const entry = store.get(ip) ?? { timestamps: [] };
-
+  const entry = store.get(key) ?? { timestamps: [] };
   const recent = entry.timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
 
-  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+  if (recent.length >= maxRequests) {
     const oldest = recent[0] ?? now;
     const retryAfterSeconds = Math.ceil(
       (RATE_LIMIT_WINDOW_MS - (now - oldest)) / 1000
     );
-    store.set(ip, { timestamps: recent });
-    return { allowed: false, remaining: 0, retryAfterSeconds };
+    store.set(key, { timestamps: recent });
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds,
+    };
   }
 
   recent.push(now);
-  store.set(ip, { timestamps: recent });
+  store.set(key, { timestamps: recent });
 
   return {
     allowed: true,
-    remaining: RATE_LIMIT_MAX_REQUESTS - recent.length,
+    remaining: maxRequests - recent.length,
   };
+}
+
+export async function checkContactRateLimit(
+  ip: string
+): Promise<RateLimitResult> {
+  return checkMemoryRateLimit(`contact:${ip}`, RATE_LIMIT_MAX_REQUESTS);
+}
+
+export async function checkSmtpTestRateLimit(
+  ip: string
+): Promise<RateLimitResult> {
+  return checkMemoryRateLimit(`smtp-test:${ip}`, TEST_RATE_LIMIT_MAX_REQUESTS);
 }

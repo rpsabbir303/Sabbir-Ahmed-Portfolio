@@ -63,6 +63,9 @@ export function shouldExposeSmtpDetails(): boolean {
   return process.env.NODE_ENV !== "production";
 }
 
+const PUBLIC_SMTP_ERROR_MESSAGE =
+  "Unable to send message right now. Please try again in a few minutes.";
+
 export function formatSmtpFailureForClient(failure: SmtpFailure): {
   message: string;
   reason: string;
@@ -71,13 +74,13 @@ export function formatSmtpFailureForClient(failure: SmtpFailure): {
   const reason = failure.message;
   if (shouldExposeSmtpDetails()) {
     return {
-      message: `Rejected because: ${reason}`,
+      message: PUBLIC_SMTP_ERROR_MESSAGE,
       reason,
       details: failure.details,
     };
   }
   return {
-    message: `Rejected because: ${reason}`,
+    message: PUBLIC_SMTP_ERROR_MESSAGE,
     reason,
   };
 }

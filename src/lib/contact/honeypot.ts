@@ -8,13 +8,7 @@ export const FORM_STARTED_AT_FIELD = "_formStartedAt" as const;
 export const MIN_FORM_DURATION_MS = 2000;
 
 /** Legacy honeypot keys still read server-side during migration. */
-export const LEGACY_HONEYPOT_FIELDS = [
-  "_gotcha",
-  "website",
-  "url",
-  "email",
-  "name",
-] as const;
+export const LEGACY_HONEYPOT_FIELDS = ["_gotcha", "website", "url"] as const;
 
 export function extractHoneypotFromBody(
   record: Record<string, unknown>

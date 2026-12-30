@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { AboutToolIconId } from "@/types/about";
 
@@ -65,7 +66,7 @@ function ToolLogoImage({
   className?: string;
 }) {
   return (
-    <img
+    <Image
       src={src}
       alt={alt}
       width={size}

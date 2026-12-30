@@ -13,6 +13,7 @@ import {
   getMailFromAddress,
   getMissingEmailEnvMessage,
 } from "@/lib/email/nodemailer";
+import { isSafeMailbox } from "@/lib/contact/mailbox";
 import {
   classifySmtpError,
   formatSmtpFailureForClient,
@@ -97,18 +98,24 @@ export async function sendContactEmail(
       message: data.message,
     };
 
-    try {
-      const autoReplyMail = await transporter.sendMail({
-        from,
-        to: data.email,
-        replyTo: CONTACT_RECIPIENT,
-        subject: buildAutoReplySubject(),
-        html: buildAutoReplyEmailHtml(autoReplyData),
-      });
-      void autoReplyMail.messageId;
-    } catch (autoReplyError) {
-      const failure = classifySmtpError(autoReplyError);
-      console.error("[contact][smtp] Auto-reply failed (admin email already sent):", failure);
+    if (!isSafeMailbox(data.email)) {
+      console.error(
+        "[contact][smtp] Auto-reply skipped: visitor email failed mailbox safety check."
+      );
+    } else {
+      try {
+        const autoReplyMail = await transporter.sendMail({
+          from,
+          to: data.email,
+          replyTo: CONTACT_RECIPIENT,
+          subject: buildAutoReplySubject(),
+          html: buildAutoReplyEmailHtml(autoReplyData),
+        });
+        void autoReplyMail.messageId;
+      } catch (autoReplyError) {
+        const failure = classifySmtpError(autoReplyError);
+        console.error("[contact][smtp] Auto-reply failed (admin email already sent):", failure);
+      }
     }
 
     return { success: true, messageId: adminMail.messageId };

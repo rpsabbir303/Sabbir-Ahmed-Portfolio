@@ -5,18 +5,34 @@ import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { profile } from "@/data/profile";
+import { absoluteUrl } from "@/lib/site-url";
+import { pageSocialMetadata } from "@/lib/seo-metadata";
+
+const portfolioTitle = `Portfolio — ${profile.name}`;
+const portfolioDescription = `Selected product design case studies by ${profile.name}, ${profile.role}, covering B2B SaaS, marketplace, HRM, and streaming products.`;
 
 export const metadata: Metadata = {
-  title: `Portfolio — ${profile.name}`,
-  description: `Selected product design case studies by ${profile.name}, ${profile.role}, covering B2B SaaS, marketplace, HRM, and streaming products.`,
+  title: "Portfolio",
+  description: portfolioDescription,
+  alternates: {
+    canonical: "/portfolio",
+  },
+  ...pageSocialMetadata(portfolioTitle, portfolioDescription, "/portfolio"),
 };
 
 export default function PortfolioPage() {
   return (
     <>
       <Header />
-      <main>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: absoluteUrl("/") },
+          { name: "Portfolio", path: absoluteUrl("/portfolio") },
+        ]}
+      />
+      <main id="main-content">
         <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28">
           <Container>
             <SectionReveal>

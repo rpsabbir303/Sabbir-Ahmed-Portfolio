@@ -1,5 +1,6 @@
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
+import { SITE_URL } from "@/lib/site-url";
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -8,7 +9,7 @@ export function PersonJsonLd() {
     name: site.name,
     jobTitle: site.role,
     description: `${profile.summary} ${profile.summarySecondary}`,
-    url: profile.portfolioUrl,
+    url: SITE_URL,
     email: site.email,
     telephone: site.phoneE164,
     address: {
@@ -20,7 +21,7 @@ export function PersonJsonLd() {
       site.social.linkedin,
       site.social.dribbble,
       site.social.behance,
-      profile.portfolioUrl,
+      SITE_URL,
     ],
     contactPoint: {
       "@type": "ContactPoint",

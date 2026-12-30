@@ -88,7 +88,6 @@ export function ProjectThumbnailMedia({
             src={thumbnail}
             alt={project.title}
             fill
-            quality={100}
             sizes={sizes}
             priority={priority}
             className="project-thumbnail__image object-cover object-center transition-transform duration-500 group-hover:scale-105"

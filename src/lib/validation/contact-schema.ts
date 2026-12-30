@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isDisposableEmail } from "@/lib/contact/disposable-domains";
+import { isSafeMailbox } from "@/lib/contact/mailbox";
 import { getPhoneValidationError } from "@/lib/contact/phone";
 
 export const CONTACT_VALIDATION = {
@@ -45,8 +46,7 @@ const emailField = z.string().superRefine((value, ctx) => {
     });
     return;
   }
-  const emailResult = z.string().email().safeParse(trimmed);
-  if (!emailResult.success) {
+  if (!isSafeMailbox(trimmed)) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       message: "Please enter a valid email address.",

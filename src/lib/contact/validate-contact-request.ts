@@ -54,6 +54,16 @@ export type ContactRequestValidationResult =
   | ContactRequestSuccess
   | ContactRequestRejection;
 
+function clientMessageFor(code: string, reason: string): string {
+  if (code === "SPAM_DETECTED") {
+    return "Unable to process this submission. Please try again.";
+  }
+  if (code === "RATE_LIMIT") {
+    return "Too many submissions. Please try again later.";
+  }
+  return reason;
+}
+
 function reject(
   code: string,
   reason: string,
@@ -63,7 +73,7 @@ function reject(
     "schemaIssues" | "payloadSummary" | "honeypotValue"
   >
 ): ContactRequestRejection {
-  const message = `Rejected because: ${reason}`;
+  const message = clientMessageFor(code, reason);
   console.error("CONTACT FORM REJECTION:", reason);
   if (extra?.honeypotValue != null) {
     console.error("[contact][api] Honeypot debug value:", extra.honeypotValue);
@@ -204,8 +214,7 @@ export function validateContactRequestBody(
     const reason =
       honeypotVerdict.reason ??
       "Honeypot anti-spam check failed";
-    const debugReason = `${reason} (honeypot value: "${honeypotVerdict.honeypotValue}")`;
-    return reject("SPAM_DETECTED", debugReason, checks, {
+    return reject("SPAM_DETECTED", reason, checks, {
       honeypotValue: honeypotVerdict.honeypotValue,
       payloadSummary,
     });
@@ -222,9 +231,12 @@ export function validateContactRequestBody(
         : undefined,
     };
     if (disposable) {
-      return reject("VALIDATION_ERROR", checks.domainValidation.reason!, checks, {
-        payloadSummary,
-      });
+      return reject(
+        "VALIDATION_ERROR",
+        "Temporary email addresses are not accepted.",
+        checks,
+        { payloadSummary }
+      );
     }
   }
 

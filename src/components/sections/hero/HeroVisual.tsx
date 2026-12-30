@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useEffect } from "react";
 import { site } from "@/data/site";
 import { HeroGShape } from "@/components/sections/hero/HeroGShape";
@@ -12,6 +12,7 @@ type HeroVisualProps = {
 };
 
 export function HeroVisual({ sectionRef }: HeroVisualProps) {
+  const reduceMotion = useReducedMotion();
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
   const springX = useSpring(mouseX, { stiffness: 38, damping: 26 });
@@ -30,16 +31,33 @@ export function HeroVisual({ sectionRef }: HeroVisualProps) {
   const secGY = useTransform(springY, [0, 1], [-10, 10]);
 
   useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
+    if (reduceMotion) return;
+
+    let frame = 0;
+    let pending: MouseEvent | null = null;
+
+    const flush = () => {
+      frame = 0;
+      const event = pending;
+      pending = null;
+      if (!event) return;
       const rect = sectionRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      mouseX.set((e.clientX - rect.left) / rect.width);
-      mouseY.set((e.clientY - rect.top) / rect.height);
+      if (!rect || rect.width === 0 || rect.height === 0) return;
+      mouseX.set((event.clientX - rect.left) / rect.width);
+      mouseY.set((event.clientY - rect.top) / rect.height);
+    };
+
+    const handleMove = (event: MouseEvent) => {
+      pending = event;
+      if (!frame) frame = window.requestAnimationFrame(flush);
     };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, [mouseX, mouseY, sectionRef]);
+    return () => {
+      window.removeEventListener("mousemove", handleMove);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [mouseX, mouseY, reduceMotion, sectionRef]);
 
   return (
     <motion.aside
@@ -113,6 +131,7 @@ export function HeroVisual({ sectionRef }: HeroVisualProps) {
                 alt={`${site.name}, ${site.role}`}
                 width={620}
                 height={760}
+                sizes="(max-width: 1024px) 90vw, 42vw"
                 className="hero-visual__photo"
                 priority
               />
