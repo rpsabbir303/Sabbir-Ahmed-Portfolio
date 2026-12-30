@@ -26,7 +26,7 @@ export function buildContactEmailSubject(subject: string): string {
 }
 
 export function buildAutoReplySubject(): string {
-  return "Thank you for contacting Sabbir Ahmed";
+  return `Thank you for contacting ${site.shortName}`;
 }
 
 export function buildSubmittedTime(date: string, time: string): string {
@@ -110,7 +110,7 @@ export function buildAutoReplyEmailHtml(data: AutoReplyEmailData): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thank you for contacting Sabbir Ahmed</title>
+  <title>Thank you for contacting ${site.shortName}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#0a0a0a;padding:32px 16px;">

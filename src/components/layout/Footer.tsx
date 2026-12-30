@@ -179,7 +179,7 @@ export function Footer() {
           <h3 className="site-footer__signature-name">{resumeHero.name}</h3>
           <p className="site-footer__signature-role">{resumeHero.title}</p>
           <p className="site-footer__signature-tagline">
-            Lead UI/UX & Product Designer with 4+ years of experience.
+            {site.experienceLine}
           </p>
         </section>
 

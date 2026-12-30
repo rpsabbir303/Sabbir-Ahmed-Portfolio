@@ -2,62 +2,11 @@ import type { LiveProduct } from "@/types/project";
 
 export const liveProductGroups = [
   { id: "all", label: "All Products" },
-  { id: "b2b", label: "B2B SaaS & Web Applications" },
   { id: "websites", label: "Websites & Business Platforms" },
   { id: "mobile", label: "Mobile Applications" },
 ] as const;
 
 export const liveProducts: LiveProduct[] = [
-  {
-    id: "vertex-pos-app",
-    name: "Vertex POS App",
-    category: "POS",
-    platform: "Web App",
-    group: "b2b",
-    description: "Live POS web application.",
-    thumbnail: "",
-    accent: "#FF005C",
-  },
-  {
-    id: "vertex-crm-app",
-    name: "Vertex CRM App",
-    category: "CRM",
-    platform: "Web App",
-    group: "b2b",
-    description: "Live CRM web application.",
-    thumbnail: "",
-    accent: "#FF005C",
-  },
-  {
-    id: "vertex-build",
-    name: "VertexBuild",
-    category: "SaaS",
-    platform: "Website",
-    group: "b2b",
-    description: "Construction management SaaS website.",
-    thumbnail: "",
-    accent: "#FF4D8D",
-  },
-  {
-    id: "vertex-pos-saas",
-    name: "Vertex POS SaaS Website",
-    category: "SaaS",
-    platform: "Website",
-    group: "b2b",
-    description: "POS SaaS marketing website.",
-    thumbnail: "",
-    accent: "#FF4D8D",
-  },
-  {
-    id: "vertex-software",
-    name: "Vertex Software Website",
-    category: "Company",
-    platform: "Website",
-    group: "b2b",
-    description: "Vertex Software company website.",
-    thumbnail: "",
-    accent: "#FF4D8D",
-  },
   {
     id: "yahabibi-kabab",
     name: "Yahabibi Kabab",

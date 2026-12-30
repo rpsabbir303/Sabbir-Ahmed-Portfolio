@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { projects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 import { FeaturedProjectCard } from "@/components/portfolio/FeaturedProjectCard";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 
@@ -17,7 +17,7 @@ export function FeaturedProjects() {
                 Featured Projects
               </h2>
               <p className="mt-3 text-base text-neutral-400 md:text-lg">
-                Selected product design work across B2B SaaS, marketplace, HRM, and streaming.
+                Selected product design work across web and mobile.
               </p>
             </div>
 
@@ -32,7 +32,7 @@ export function FeaturedProjects() {
         </SectionReveal>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {projects.map((project, index) => (
+          {featuredProjects.map((project, index) => (
             <FeaturedProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>

@@ -18,13 +18,12 @@ export const profile = {
   yearsExperienceLabel: "4+",
   portfolioUrl: "https://sabbirahmeduiux.vercel.app/",
   portfolioLabel: "sabbirahmeduiux.vercel.app",
-  bio: "Product-minded UI/UX Designer with 4+ years of design experience, creating user-focused digital products across E-commerce, Marketplace, Service/Booking, HRM, Entertainment and B2B SaaS.",
-  intro:
-    "I design Web and Mobile applications, from user flows and wireframes to design systems and pixel-perfect UI, with a focus on solving real user problems.",
   summary:
     "Product-minded UI/UX Designer with 4+ years of design experience, creating user-focused digital products across E-commerce, Marketplace, Service/Booking, HRM, Entertainment and B2B SaaS (POS, Accounting, CRM).",
   summarySecondary:
-    "Experienced in designing Web & Mobile applications, from user flows and wireframes to design systems and pixel-perfect UI, with a focus on solving real user problems.",
+    "Experienced in designing web and mobile applications, from user flows and wireframes to design systems and pixel-perfect UI, with a focus on solving real user problems.",
+  intro:
+    "I design web and mobile applications, from user flows and wireframes to design systems and pixel-perfect UI, with a focus on solving real user problems.",
   goal: "Design products that users love and businesses grow from.",
   social: {
     linkedin: "https://www.linkedin.com/in/rpsabbir303/",
@@ -32,6 +31,12 @@ export const profile = {
     behance: "https://www.behance.net/rpsabbir303",
   },
 } as const;
+
+export const profileBio = profile.summary;
+
+export const profileSeoDescription = `${profile.summary} ${profile.summarySecondary}`;
+
+export const profileExperienceLine = `${profile.role} with ${profile.yearsExperienceLabel} years of experience.`;
 
 export const profileStats = [
   { value: "4+", label: "Years Experience" },

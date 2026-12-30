@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
 import { aboutStats } from "@/data/about";
+import { profile } from "@/data/profile";
 
 const FLOAT_VARIANTS = [
   { y: [0, -10, 0], duration: 5.5, delay: 0 },
@@ -143,7 +144,7 @@ export function AboutVisual({ parallaxX, parallaxY }: AboutVisualProps) {
             <div className="about-visual__rim" aria-hidden />
             <Image
               src="/hero-profile.png"
-              alt="MD. Sabbir Ahmed — Lead UI/UX & Product Designer"
+              alt={`${profile.name} — ${profile.role}`}
               width={640}
               height={800}
               sizes="(max-width: 1024px) 90vw, 42vw"

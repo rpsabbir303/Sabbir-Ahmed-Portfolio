@@ -25,5 +25,5 @@ export const aboutTimeline: ReadonlyArray<{
 export const aboutContent = {
   label: "About Me",
   headline: "Turning Ideas Into Meaningful Digital Experiences",
-  description: `I'm ${profile.name} — a ${profile.role} with ${profile.yearsExperienceLabel} years of design experience. I create user-focused products across B2B SaaS, Marketplace, E-commerce, HRM, and Mobile Applications, from user flows and wireframes to design systems and pixel-perfect UI.`,
+  description: `I'm ${profile.name} — a ${profile.role}. ${profile.summary} ${profile.intro}`,
 };

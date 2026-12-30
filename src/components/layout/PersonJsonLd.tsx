@@ -1,4 +1,4 @@
-import { profile } from "@/data/profile";
+import { profileSeoDescription } from "@/data/profile";
 import { site } from "@/data/site";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -8,7 +8,7 @@ export function PersonJsonLd() {
     "@type": "Person",
     name: site.name,
     jobTitle: site.role,
-    description: `${profile.summary} ${profile.summarySecondary}`,
+    description: profileSeoDescription,
     url: SITE_URL,
     email: site.email,
     telephone: site.phoneE164,

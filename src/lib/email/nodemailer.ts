@@ -147,8 +147,8 @@ export function getMailFromAddress(): string {
   if (configuredFrom) return configuredFrom;
 
   const user = getEmailUser();
-  if (!user) return `Sabbir Ahmed <${CONTACT_RECIPIENT}>`;
-  return `Sabbir Ahmed <${user}>`;
+  if (!user) return `${site.shortName} <${CONTACT_RECIPIENT}>`;
+  return `${site.shortName} <${user}>`;
 }
 
 function maskEmail(email: string): string {

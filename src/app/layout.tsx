@@ -3,7 +3,8 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { PersonJsonLd } from "@/components/layout/PersonJsonLd";
 import { WebsiteJsonLd } from "@/components/seo/WebsiteJsonLd";
 import { HashScrollHandler } from "@/components/layout/navigation/HashScrollHandler";
-import { profile } from "@/data/profile";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { profile, profileSeoDescription } from "@/data/profile";
 import { site } from "@/data/site";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
@@ -24,7 +25,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const siteTitle = `${profile.name} — ${profile.role}`;
-const siteDescription = `${profile.summary} ${profile.summarySecondary}`;
+const siteDescription = profileSeoDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,12 +35,12 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: [
-    "MD. Sabbir Ahmed",
-    "Lead UI/UX Designer",
+    profile.name,
+    profile.role,
+    "UI/UX Designer",
     "Product Designer",
     "UI UX Bangladesh",
     "B2B SaaS design",
-    "Vertex Software",
   ],
   authors: [{ name: site.name, url: SITE_URL }],
   alternates: {
@@ -90,6 +91,7 @@ export default function RootLayout({
         <PersonJsonLd />
         <WebsiteJsonLd />
         <HashScrollHandler />
+        <CustomCursor />
         {children}
       </body>
     </html>

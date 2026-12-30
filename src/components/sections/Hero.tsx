@@ -70,7 +70,7 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.34 }}
             className="hero-content__description"
           >
-            {site.bio}
+            {site.summary}
           </motion.p>
 
           <motion.div

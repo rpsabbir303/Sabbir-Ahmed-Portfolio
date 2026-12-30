@@ -54,6 +54,46 @@ export const aboutSkills = [
   "Prototyping",
   "Design Systems",
   "Usability Testing",
+] as const satisfies ReadonlyArray<(typeof skillGroups)[0]["items"][number]>;
+
+export const resumeSkillCategories = [
+  {
+    category: "Product Design",
+    items: [
+      "Product Design",
+      "UI/UX Design",
+      "User Interface Design",
+      "Visual Design",
+    ],
+  },
+  {
+    category: "Research & Strategy",
+    items: [
+      "UX Research",
+      "Research Planning",
+      "Surveys",
+      "User Personas",
+      "A/B Testing",
+      "Conversion Rate Optimization",
+    ],
+  },
+  {
+    category: "Prototyping & Interaction",
+    items: ["Wireframing", "Prototyping", "User Flows", "Usability Testing"],
+  },
+  {
+    category: "Design Systems",
+    items: ["Design Systems"],
+  },
+  {
+    category: "Collaboration & Leadership",
+    items: [
+      "Leadership",
+      "Communication",
+      "Problem Solving",
+      "Design Workshops",
+    ],
+  },
 ] as const;
 
 export const designTools: ReadonlyArray<{

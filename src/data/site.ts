@@ -1,4 +1,9 @@
-import { profile } from "@/data/profile";
+import {
+  profile,
+  profileBio,
+  profileExperienceLine,
+  profileSeoDescription,
+} from "@/data/profile";
 
 export const site = {
   name: profile.name,
@@ -12,9 +17,16 @@ export const site = {
   phoneLocal: profile.phoneLocal,
   phoneE164: profile.phoneE164,
   address: profile.address,
-  bio: profile.bio,
+  bio: profileBio,
   intro: profile.intro,
+  summary: profile.summary,
+  summarySecondary: profile.summarySecondary,
+  seoDescription: profileSeoDescription,
+  experienceLine: profileExperienceLine,
   yearsExperience: profile.yearsExperience,
+  yearsExperienceLabel: profile.yearsExperienceLabel,
+  availability: profile.availability,
+  company: profile.company,
   portfolioUrl: profile.portfolioUrl,
   social: profile.social,
 };

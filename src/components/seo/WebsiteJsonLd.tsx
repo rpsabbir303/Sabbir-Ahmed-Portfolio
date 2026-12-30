@@ -1,4 +1,4 @@
-import { profile } from "@/data/profile";
+import { profile, profileSeoDescription } from "@/data/profile";
 import { SITE_URL } from "@/lib/site-url";
 
 export function WebsiteJsonLd() {
@@ -7,7 +7,7 @@ export function WebsiteJsonLd() {
     "@type": "WebSite",
     name: profile.name,
     url: SITE_URL,
-    description: profile.bio,
+    description: profileSeoDescription,
     inLanguage: "en",
   };
 

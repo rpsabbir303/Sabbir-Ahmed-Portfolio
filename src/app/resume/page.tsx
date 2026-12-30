@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   title: "Resume",
   description: resumeDescription,
   keywords: [
-    "MD Sabbir Ahmed resume",
-    "Lead UI/UX Designer resume",
+    `${profile.name} resume`,
+    `${profile.role} resume`,
     "Product designer portfolio",
     "UI UX Bangladesh",
-    "Vertex Software and Tech Inc.",
+    profile.company,
   ],
   alternates: {
     canonical: "/resume",
